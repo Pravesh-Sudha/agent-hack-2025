@@ -1,0 +1,17 @@
+[project]
+name = "portia_cover_letter_agent"
+version = "0.1.0"
+description = "AI agent that drafts and sends a cover letter from Google Docs using Portia + Gemini"
+authors = [{ name = "Pravesh-Sudha", email = "programmerpravesh@gmail.com" }]
+requires-python = ">=3.11,<4"
+dependencies = [
+    "portia-sdk-python[google]>=0.6.2,<0.7.0",
+    "python-dotenv>=1.0.1,<2",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+package = false
