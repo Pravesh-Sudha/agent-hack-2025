@@ -1,4 +1,3 @@
-# main.py
 from dotenv import load_dotenv
 import os
 
@@ -15,7 +14,6 @@ from portia import (
 
 load_dotenv(override=True)
 
-# ---- Inputs & sensible defaults ----
 job_doc_title = os.getenv("JOB_DOC_TITLE", "Job").strip()
 portfolio_doc_title = os.getenv("PORTFOLIO_DOC_TITLE", "Portfolio").strip()
 output_doc_title = os.getenv("OUTPUT_DOC_TITLE", "Cover-letter").strip()
@@ -24,7 +22,6 @@ self_email = os.getenv("SELF_EMAIL", "").strip()
 if not self_email:
     self_email = input("Enter your fallback email (SELF_EMAIL):\n").strip()
 
-# Socials can be either a single SOCIALS block or individual links
 socials_block = os.getenv("SOCIALS", "").strip()
 if not socials_block:
     parts = []
@@ -89,7 +86,6 @@ Rules:
 
 print("\n📋 Generating a plan with Portia ...\n")
 
-# Prefer Gemini via Google provider (uses GOOGLE_API_KEY)
 config = Config.from_default(
     llm_provider=LLMProvider.GOOGLE,
     default_model="google/gemini-2.0-flash",  # fast + capable for writing
@@ -103,7 +99,6 @@ plan = portia.plan(task_text())
 print("Here are the steps in the generated plan:\n")
 print(plan.pretty_print())
 
-# ---- Optional: iterate on the plan with your guidance ----
 while True:
     yn = input("\nAre you happy with the plan? (y/n):\n").strip().lower()
     if yn == "y":
@@ -115,7 +110,7 @@ while True:
     print("\nUpdated plan:\n")
     print(plan.pretty_print())
 
-# ---- Execute the plan and handle clarifications (OAuth, choices, inputs) ----
+
 print("\n🚀 Executing the plan ...\n")
 plan_run = portia.run_plan(plan)
 
@@ -137,9 +132,9 @@ while plan_run.state == PlanRunState.NEED_CLARIFICATION:
             print("Waiting for authorization to complete...\n")
             plan_run = portia.wait_for_ready(plan_run)
 
-    # After resolving, resume execution
+
     plan_run = portia.resume(plan_run)
 
-# ---- Final output ----
+
 print("\n✅ Plan run complete. Raw output below:\n")
 print(plan_run.model_dump_json(indent=2))
